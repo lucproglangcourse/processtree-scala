@@ -18,7 +18,7 @@ trait IO:
     val cols = header.trim.nn.split("\\s+").nn // allow to fail at runtime if Null anywhere
     val iPid = cols indexOf "PID"
     val iPpid = cols indexOf "PPID"
-    val iCmd = max(header indexOf "CMD", header indexOf "COMMAND")
+    val iCmd = max(header.indexOf("CMD"), header.indexOf("COMMAND"))
     require(iPid >= 0, "required header field PID missing!")
     require(iPpid >= 0, "required header field PPID missing!")
     require(iCmd > max(iPid, iPpid), "required header field CMD or COMMAND missing or not last!")

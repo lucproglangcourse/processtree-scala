@@ -105,11 +105,11 @@ package object fakeps:
     import java.util.concurrent.ConcurrentLinkedQueue
     import scala.jdk.CollectionConverters._
     val ps = Vector.fill(n + 1)(new ConcurrentLinkedQueue[Int])
-    ps(0) add 1
+    ps(0).add(1)
     new ParRange(2 to n) foreach:
       nextPid =>
         val randomPid = 1 + Random.nextInt(nextPid - 1)
-        ps(randomPid) add nextPid
+        ps(randomPid).add(nextPid)
     for ppid <- ps.indices.iterator; pid <- ps(ppid).iterator.nn.asScala yield (pid, ppid)
 
   /**
