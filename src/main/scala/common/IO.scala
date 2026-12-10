@@ -7,12 +7,11 @@ import scala.math.max
 /** I/O methods for the console applications. */
 trait IO:
 
-  /**
-    * Parses the header row of the output of the ps command
-    * and returns a function that parses subsequent lines
-    * into a triple containing PID, PPID, and command string.
+  /** Parses the header row of the output of the ps command and returns a function that parses
+    * subsequent lines into a triple containing PID, PPID, and command string.
     *
-    * @return The function for parsing subsequent lines
+    * @return
+    *   The function for parsing subsequent lines
     */
   def parseLine(header: String): (String) => Process =
     val cols = header.trim.nn.split("\\s+").nn // allow to fail at runtime if Null anywhere
@@ -47,5 +46,5 @@ trait IO:
       out.append(cmd)
       out.newLine()
       printTree(processTree, cpid, indent + 1)
-  
+
 end IO
