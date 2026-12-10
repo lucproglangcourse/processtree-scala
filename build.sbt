@@ -15,8 +15,8 @@ scalacOptions ++= Seq(
 ) ++ Option.when(sys.env.contains("CI"))("-Werror")
 
 libraryDependencies ++= Seq(
-  "org.scala-lang.modules" %% "scala-parallel-collections" % "1.3.6",
-  "org.scalameta" %% "munit" % "1.3.6" % Test
+  "org.scala-lang.modules" %% "scala-parallel-collections" % "1.3.1",
+  "org.scalameta" %% "munit" % "1.3.1" % Test
 )
 
 Test / parallelExecution := false
