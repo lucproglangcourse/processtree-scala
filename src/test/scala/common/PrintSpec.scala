@@ -2,51 +2,46 @@ package edu.luc.etl.osdi.processtree.scala
 package common
 
 import java.io.{BufferedWriter, StringWriter}
-import org.scalatest.wordspec.AnyWordSpec
 
 /** Tests for the `printTree` method. */
-class PrintSpec extends AnyWordSpec with IO:
+class PrintSpec extends munit.FunSuite with IO:
 
-  val EOL = System.lineSeparator
+  private val eol: String = System.lineSeparator().nn
 
   def swToBw(sw: StringWriter) = new BufferedWriter(sw, IO_BUF_SIZE)
 
   def fixture() = new StringWriter
 
-  "The string writer" when:
-    "when used through a buffered writer" should:
-      "return the output as a string" in:
-        val f = fixture()
-        val bw = swToBw(f)
-        bw.append("asdf")
-        bw.flush()
-        assert(f.toString == "asdf")
+  test("a buffered string writer returns the output as a string"):
+    val f = fixture()
+    val bw = swToBw(f)
+    bw.append("asdf")
+    bw.flush()
+    assert(f.toString == "asdf")
 
-  "The tree printer" when:
-    "given an empty tree" should:
-      "print this tree correctly" in:
-        val f = fixture()
-        given BufferedWriter = swToBw(f)
-        printTree(TreeFixtures.empty)
-        assert(f.toString == "")
+  test("prints an empty tree"):
+    val f = fixture()
+    given BufferedWriter = swToBw(f)
+    printTree(TreeFixtures.empty)
+    assert(f.toString == "")
 
-    "given a simple tree" should:
-      "print this tree correctly" in:
-        val f = fixture()
-        given BufferedWriter = swToBw(f)
-        printTree(TreeFixtures.simple)
-        assert(f.toString == "1: cmd" + EOL)
+  test("prints a simple tree"):
+    val f = fixture()
+    given BufferedWriter = swToBw(f)
+    printTree(TreeFixtures.simple)
+    assert(f.toString == "1: cmd" + eol)
 
-    "given a complex tree" should:
-      "print this tree correctly" in:
-        val f = fixture()
-        given BufferedWriter = swToBw(f)
-        printTree(TreeFixtures.complex)
-        assert(f.toString ==
-          """|1: cmd1
-             | 2: cmd2
-             | 3: cmd3
-             |  4: cmd4
-             |""".stripMargin)
+  test("prints a complex tree"):
+    val f = fixture()
+    given BufferedWriter = swToBw(f)
+    printTree(TreeFixtures.complex)
+    assert(
+      f.toString ==
+        """|1: cmd1
+         | 2: cmd2
+         | 3: cmd3
+         |  4: cmd4
+         |""".stripMargin
+    )
 
 end PrintSpec

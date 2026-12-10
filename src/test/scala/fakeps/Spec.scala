@@ -1,10 +1,8 @@
 package edu.luc.etl.osdi.processtree.scala
 package fakeps
 
-import org.scalatest.funsuite.AnyFunSuite
-
 /** Tests for the fakeps algorithms. */
-class Spec extends AnyFunSuite:
+class Spec extends munit.FunSuite:
 
   val sizes = Seq(10, 100, 1000, 10000)
 
@@ -16,8 +14,7 @@ class Spec extends AnyFunSuite:
 
   def testFakePs(f: FakePS, label: String): Unit =
     test(label + " should return a proper flattened ps tree"):
-      for s <- sizes do
-        assert(isFlattenedTree(f(s)))
+      for s <- sizes do assert(isFlattenedTree(f(s)))
 
   testFakePs(fakePsFoldSlow, "fakePsFoldSlow")
   testFakePs(fakePsFold, "fakePsFold")
